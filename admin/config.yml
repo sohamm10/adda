@@ -26,7 +26,7 @@ collections:
     # File name: date + the English slug (Jekyll uses it for the post's web address)
     slug: "{{year}}-{{month}}-{{day}}-{{fields.slug}}"
     preview_path: "posts/{{year}}/{{month}}/{{fields.slug}}/"
-    summary: "{{title}} ({{year}}-{{month}}-{{day}})"
+    summary: "{{title}} · {{date | date('YYYY-MM-DD')}}"
     sortable_fields: [date, title]
     fields:
       - { name: layout, widget: hidden, default: post }
