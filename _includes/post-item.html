@@ -1,0 +1,7 @@
+{%- assign t = site.data.bn -%}
+<article class="item">
+  <p class="item-meta">{% include bn-date.html date=include.post.date %}{% if include.post.sample %} · <span class="sample">{{ t.sample }}</span>{% endif %}</p>
+  <h3><a href="{{ include.post.url | relative_url }}">{{ include.post.title }}</a></h3>
+  {% if include.post.summary %}<p class="item-sum">{{ include.post.summary }}</p>{% endif %}
+  {% if include.post.tags.size > 0 %}<p class="item-tags">{% for tag in include.post.tags %}<a href="{{ '/tags/' | relative_url }}#{{ tag | slugify: 'pretty' }}">{{ tag }}</a>{% endfor %}</p>{% endif %}
+</article>

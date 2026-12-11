@@ -1,0 +1,7 @@
+{%- assign t = site.data.bn -%}
+{%- assign d = include.date | date: '%-d' | append: '' -%}
+{%- assign y = include.date | date: '%Y' | append: '' -%}
+{%- assign m = include.date | date: '%-m' | minus: 1 -%}
+{%- assign out = d | append: ' ' | append: t.months[m] | append: ' ' | append: y -%}
+{%- for i in (0..9) -%}{%- assign s = i | append: '' -%}{%- assign out = out | replace: s, t.digits[i] -%}{%- endfor -%}
+<time datetime="{{ include.date | date_to_xmlschema }}">{{ out }}</time>

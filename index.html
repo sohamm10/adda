@@ -1,0 +1,26 @@
+---
+layout: default
+title: প্রথম পাতা
+---
+{%- assign t = site.data.bn -%}
+<section class="hero">
+  <p class="hero-kicker">স্বাগতম</p>
+  <h1>{{ site.title }}</h1>
+  <p class="hero-lead">{{ site.description }}</p>
+</section>
+
+{% assign first = site.posts.first %}
+{% if first %}
+<section class="feature">
+  <p class="item-meta">{% include bn-date.html date=first.date %}{% if first.sample %} · <span class="sample">{{ t.sample }}</span>{% endif %}</p>
+  <h2><a href="{{ first.url | relative_url }}">{{ first.title }}</a></h2>
+  {% if first.summary %}<p>{{ first.summary }}</p>{% endif %}
+  <a class="btn" href="{{ first.url | relative_url }}">{{ t.read_more }}</a>
+</section>
+{% endif %}
+
+<section class="list">
+  <h2 class="section-title">{{ t.latest }}</h2>
+  {% for post in site.posts offset: 1 limit: 5 %}{% include post-item.html post=post %}{% endfor %}
+  <p><a class="more" href="{{ '/posts/' | relative_url }}">{{ t.all_posts }}</a></p>
+</section>

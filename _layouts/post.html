@@ -1,0 +1,22 @@
+---
+layout: default
+---
+{%- assign t = site.data.bn -%}
+<article class="post">
+  <p class="crumb"><a href="{{ '/posts/' | relative_url }}">{{ t.back }}</a></p>
+  <header class="post-head">
+    <p class="item-meta">{% include bn-date.html date=page.date %}{% if page.sample %} · <span class="sample">{{ t.sample }}</span>{% endif %}</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.summary %}<p class="post-sum">{{ page.summary }}</p>{% endif %}
+  </header>
+  <div class="prose">
+    {{ content }}
+  </div>
+  {% if page.tags.size > 0 %}
+  <p class="item-tags">{% for tag in page.tags %}<a href="{{ '/tags/' | relative_url }}#{{ tag | slugify: 'pretty' }}">{{ tag }}</a>{% endfor %}</p>
+  {% endif %}
+  <nav class="pager" aria-label="আরও লেখা">
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><small>{{ t.prev }}</small>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+    {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><small>{{ t.next }}</small>{{ page.next.title }}</a>{% endif %}
+  </nav>
+</article>

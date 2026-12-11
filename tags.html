@@ -1,0 +1,17 @@
+---
+layout: default
+title: বিষয়
+permalink: /tags/
+---
+{%- assign t = site.data.bn -%}
+{% assign tags = site.tags | sort %}
+<section class="list">
+  <h1 class="page-title">বিষয়</h1>
+  <p class="cloud">{% for tag in tags %}<a href="#{{ tag[0] | slugify: 'pretty' }}">{{ tag[0] }}</a>{% endfor %}</p>
+</section>
+{% for tag in tags %}
+<section class="list tag-block" id="{{ tag[0] | slugify: 'pretty' }}">
+  <h2 class="section-title">{{ tag[0] }}</h2>
+  {% for post in tag[1] %}{% include post-item.html post=post %}{% endfor %}
+</section>
+{% endfor %}

@@ -1,0 +1,9 @@
+---
+layout: default
+title: সব লেখা
+permalink: /posts/
+---
+<section class="list">
+  <h1 class="page-title">সব লেখা</h1>
+  {% for post in site.posts %}{% include post-item.html post=post %}{% endfor %}
+</section>

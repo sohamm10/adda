@@ -1,0 +1,22 @@
+# আড্ডা — Bengali blog, Jekyll site for GitHub Pages
+title: "আড্ডা"
+description: "ছোট ছোট গল্প, ভাবনা আর দৈনন্দিন জীবনের কথা — বাংলায়।"
+author: "লেখক"
+lang: bn
+
+# GitHub Pages-এ https://<user>.github.io/<repo>/ ঠিকানায় প্রকাশ করলে baseurl: "/<repo>" দিন।
+url: "https://sohamm10.github.io"
+baseurl: "/adda"
+
+permalink: /posts/:year/:month/:slug/
+timezone: Asia/Kolkata
+markdown: kramdown
+plugins:
+  - jekyll-feed
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - preview-server.ps1
