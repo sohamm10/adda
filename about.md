@@ -3,7 +3,7 @@ layout: default
 title: পরিচিতি
 permalink: /about/
 ---
-<section class="page prose" markdown="1">
+<section class="page prose rs-read" markdown="1">
 
 # পরিচিতি
 

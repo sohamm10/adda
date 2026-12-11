@@ -8,8 +8,61 @@
   <meta name="description" content="{{ page.summary | default: site.description | strip_html | escape }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/reader.css' | relative_url }}">
+  <script>
+    window.READER_CONFIG = {
+      key: 'adda-settings',
+      defaultTheme: 'alta',
+      lineHeight: 1.85,
+      fontVars: ['--serif', '--sans'],
+      fontFallback: '"Nirmala UI", "Vrinda", sans-serif',
+      defaultFontHref: 'family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;700',
+      dysFont: { family: 'Noto Sans Bengali', href: 'family=Noto+Sans+Bengali:wght@400;600' },
+      themes: [
+        { id: 'alta', label: 'আলতা (মূল)', sw: ['#fbf4e6', '#a4161a', '#c8932b', '#2a1d17'] },
+        { id: 'paper', label: 'পুরোনো কাগজ', sw: ['#efe6d2', '#3b3126', '#a8834a', '#2b2620'] },
+        { id: 'newspaper', label: 'পুরোনো সংবাদপত্র', sw: ['#ece8de', '#151515', '#7a7a7a', '#151515'] },
+        { id: 'apothecary', label: 'সেপিয়া আপোথেকারি', sw: ['#f1e2c4', '#4a2c14', '#b88a4a', '#3a2414'] },
+        { id: 'deco', label: 'আর্ট ডেকো', sw: ['#121a22', '#0a1016', '#d8b25a', '#efe4c8'] },
+        { id: 'victorian', label: 'ভিক্টোরিয়ান', sw: ['#f4ead6', '#4a0f1c', '#b8934a', '#2a1414'] },
+        { id: 'library', label: 'পুরোনো গ্রন্থাগার', sw: ['#ece0c4', '#23382a', '#b8934a', '#2b2014'] },
+        { id: 'botanical', label: 'উদ্ভিদচিত্র', sw: ['#eef0e2', '#33452a', '#9aae6e', '#26331f'] },
+        { id: 'terracotta', label: 'টেরাকোটা', sw: ['#f6e6d3', '#8e3c19', '#c98a3c', '#3b1d10'] },
+        { id: 'kantha', label: 'নীল কাঁথা', sw: ['#eef1f6', '#1e2a5e', '#c69c4b', '#1b2340'] }
+      ],
+      fonts: [
+        { id: 'default', label: 'মূল জুটি', note: 'Hind Siliguri + Noto Serif' },
+        { id: 'hind', label: 'হিন্দ শিলিগুড়ি', family: 'Hind Siliguri', href: 'family=Hind+Siliguri:wght@400;600' },
+        { id: 'notoserif', label: 'নোটো সেরিফ বাংলা', family: 'Noto Serif Bengali', href: 'family=Noto+Serif+Bengali:wght@400;700' },
+        { id: 'notosans', label: 'নোটো সানস বাংলা', family: 'Noto Sans Bengali', href: 'family=Noto+Sans+Bengali:wght@400;700' },
+        { id: 'tiro', label: 'তিরো বাংলা', family: 'Tiro Bangla', href: 'family=Tiro+Bangla:ital@0;1' },
+        { id: 'anek', label: 'অনেক বাংলা', family: 'Anek Bangla', href: 'family=Anek+Bangla:wght@400;600' },
+        { id: 'baloo', label: 'বালু দা', family: 'Baloo Da 2', href: 'family=Baloo+Da+2:wght@400;600' },
+        { id: 'galada', label: 'গালাদা', family: 'Galada', href: 'family=Galada' },
+        { id: 'atma', label: 'আত্মা', family: 'Atma', href: 'family=Atma:wght@400;600' },
+        { id: 'mina', label: 'মিনা', family: 'Mina', href: 'family=Mina:wght@400;700' },
+        { id: 'alkatra', label: 'আলকাত্রা', family: 'Alkatra', href: 'family=Alkatra:wght@400;600' }
+      ],
+      papers: [
+        { id: 'none', label: 'থিমের মতো' }, { id: 'parchment', label: 'পার্চমেন্ট' }, { id: 'aged', label: 'পুরোনো কাগজ' },
+        { id: 'cream', label: 'ক্রিম' }, { id: 'newsprint', label: 'নিউজপ্রিন্ট' }, { id: 'sepia', label: 'সেপিয়া' },
+        { id: 'rice', label: 'রাইস পেপার' }, { id: 'linen', label: 'লিনেন' }, { id: 'recycled', label: 'রিসাইকেলড' },
+        { id: 'night', label: 'রাতের ধূসর' }, { id: 'white', label: 'সাদা' }
+      ],
+      text: {
+        title: 'সেটিংস', close: 'বন্ধ করুন', theme: 'থিম', font: 'ফন্ট', reading: 'পড়া', paper: 'কাগজ',
+        size: 'লেখার আকার', smaller: 'ছোট করুন', bigger: 'বড় করুন', lineHeight: 'লাইনের ফাঁক',
+        letterSpacing: 'অক্ষরের ফাঁক', wordSpacing: 'শব্দের ফাঁক', width: 'পাতার প্রস্থ',
+        narrow: 'সরু', medium: 'মাঝারি', wide: 'চওড়া', align: 'সারিবদ্ধতা', left: 'বাঁদিকে', justify: 'দুদিকে সমান',
+        dys: 'সহজপাঠ মোড', dysHint: 'সরল ফন্ট, বেশি ফাঁক, তির্যক লেখা নেই',
+        contrast: 'উচ্চ কনট্রাস্ট', contrastHint: 'সাদা পাতায় কালো লেখা',
+        motion: 'কম নড়াচড়া', motionHint: 'অ্যানিমেশন ও মসৃণ স্ক্রল বন্ধ',
+        reset: 'সব আগের মতো করুন', paperNote: 'লেখা পড়ার পাতার পটভূমি। সব থিমের সঙ্গেই চলে।'
+      }
+    };
+  </script>
+  <script src="{{ '/assets/js/reader.js' | relative_url }}"></script>
   {% feed_meta %}
 </head>
 <body>
@@ -19,12 +72,18 @@
         <span class="logo-mark" aria-hidden="true">আ</span>
         <span class="logo-text">{{ site.title }}</span>
       </a>
-      <nav class="nav" aria-label="প্রধান">
-        <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>{{ t.nav_home }}</a>
-        <a href="{{ '/posts/' | relative_url }}"{% if page.url == '/posts/' or page.layout == 'post' %} aria-current="page"{% endif %}>{{ t.nav_posts }}</a>
-        <a href="{{ '/tags/' | relative_url }}"{% if page.url == '/tags/' %} aria-current="page"{% endif %}>{{ t.nav_tags }}</a>
-        <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>{{ t.nav_about }}</a>
-      </nav>
+      <div class="mast-right">
+        <nav class="nav" aria-label="প্রধান">
+          <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>{{ t.nav_home }}</a>
+          <a href="{{ '/posts/' | relative_url }}"{% if page.url == '/posts/' or page.layout == 'post' %} aria-current="page"{% endif %}>{{ t.nav_posts }}</a>
+          <a href="{{ '/tags/' | relative_url }}"{% if page.url == '/tags/' %} aria-current="page"{% endif %}>{{ t.nav_tags }}</a>
+          <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>{{ t.nav_about }}</a>
+        </nav>
+        <button type="button" class="settings-btn" data-rs-open>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>সেটিংস</span>
+        </button>
+      </div>
     </div>
   </header>
 

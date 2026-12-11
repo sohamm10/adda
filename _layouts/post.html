@@ -2,7 +2,7 @@
 layout: default
 ---
 {%- assign t = site.data.bn -%}
-<article class="post">
+<article class="post rs-read">
   <p class="crumb"><a href="{{ '/posts/' | relative_url }}">{{ t.back }}</a></p>
   <header class="post-head">
     <p class="item-meta">{% include bn-date.html date=page.date %}{% if page.sample %} · <span class="sample">{{ t.sample }}</span>{% endif %}</p>
