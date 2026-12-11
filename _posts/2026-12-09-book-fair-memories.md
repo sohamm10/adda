@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "বইমেলার স্মৃতি"
+slug: book-fair-memories
 summary: "ধুলো, ভিড়, নতুন বইয়ের গন্ধ — বইমেলা মানেই একরাশ ভালো লাগা।"
 date: 2026-12-09 18:30:00 +0530
 sample: true

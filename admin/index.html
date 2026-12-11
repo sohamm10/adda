@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>আড্ডা · লেখার ঘর (CMS)</title>
+  </head>
+  <body>
+    <!-- Sveltia CMS: runs entirely in the browser. Sign in with a GitHub token; edits commit to sohamm10/adda. -->
+    <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+    <script>
+      // Bengali fonts in the preview pane so posts look as they will on the site
+      CMS.registerPreviewStyle(
+        "@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&family=Noto+Serif+Bengali:wght@500;700&display=swap');" +
+        "body{font-family:'Hind Siliguri','Nirmala UI','Vrinda',sans-serif;font-size:18px;line-height:1.85;color:#2a1d17;background:#fbf4e6;}" +
+        "h1,h2,h3{font-family:'Noto Serif Bengali','Nirmala UI',serif;color:#a4161a;line-height:1.45;}" +
+        "blockquote{margin:1.5rem 0;padding:1rem 1.4rem;text-align:center;font-family:'Noto Serif Bengali',serif;color:#1f5132;border-top:2px solid #c8932b;border-bottom:2px solid #c8932b;background:#f4e8d0;}" +
+        "a{color:#a4161a;} img{max-width:100%;height:auto;}",
+        { raw: true }
+      );
+    </script>
+  </body>
+</html>

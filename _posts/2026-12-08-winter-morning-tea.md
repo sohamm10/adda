@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "শীতের সকালে এক কাপ চা"
+slug: winter-morning-tea
 summary: "কুয়াশা-মোড়া সকাল, ধোঁয়া-ওঠা চায়ের কাপ আর একটু থেমে থাকার আনন্দ।"
 date: 2026-12-08 08:00:00 +0530
 sample: true

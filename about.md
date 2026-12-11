@@ -1,14 +1,11 @@
 ---
-layout: default
+layout: page
 title: পরিচিতি
 permalink: /about/
 ---
-<section class="page prose rs-read" markdown="1">
 
 # পরিচিতি
 
 এই পাতায় নিজের সম্পর্কে কয়েকটি কথা লিখুন — আপনি কে, কী নিয়ে লেখেন, আর পাঠকেরা কীভাবে আপনার সঙ্গে যোগাযোগ করতে পারেন।
 
 *(এটি একটি নমুনা পাতা। `about.md` ফাইলটি খুলে নিজের মতো করে বদলে নিন।)*
-
-</section>

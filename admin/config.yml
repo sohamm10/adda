@@ -1,0 +1,80 @@
+# Sveltia CMS configuration for আড্ডা (sohamm10/adda).
+# No tokens or secrets live here. Each editor signs in with their own GitHub token,
+# so only people with write access to the repository can save changes.
+
+backend:
+  name: github
+  repo: sohamm10/adda
+  branch: main
+
+# Changes are committed straight to main (no drafts/pull requests).
+publish_mode: simple
+
+site_url: https://sohamm10.github.io/adda
+display_url: https://sohamm10.github.io/adda
+
+# Uploaded images: stored in the repo here, and linked from posts with the /adda/ prefix.
+media_folder: assets/images/uploads
+public_folder: /adda/assets/images/uploads
+
+collections:
+  - name: posts
+    label: লেখা (Posts)
+    label_singular: লেখা
+    folder: _posts
+    create: true
+    # File name: date + the English slug (Jekyll uses it for the post's web address)
+    slug: "{{year}}-{{month}}-{{day}}-{{fields.slug}}"
+    preview_path: "posts/{{year}}/{{month}}/{{fields.slug}}/"
+    summary: "{{title}} ({{year}}-{{month}}-{{day}})"
+    sortable_fields: [date, title]
+    fields:
+      - { name: layout, widget: hidden, default: post }
+      - { name: title, label: শিরোনাম (Title), widget: string }
+      - name: slug
+        label: ওয়েব ঠিকানা (English slug)
+        widget: string
+        hint: "Lowercase English letters, numbers and hyphens, e.g. winter-morning-tea. It becomes the post's web address."
+        pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', "Use lowercase English letters, numbers and hyphens only"]
+      - { name: summary, label: সারাংশ (Summary), widget: text, required: false }
+      - { name: date, label: তারিখ (Date), widget: datetime, format: "YYYY-MM-DD HH:mm:ss ZZ" }
+      - { name: sample, label: নমুনা লেখা (Sample label), widget: boolean, default: false, required: false }
+      - { name: tags, label: বিষয় (Tags), widget: list, required: false, hint: "One tag per item, in Bengali or English" }
+      - { name: cover, label: প্রচ্ছদ ছবি (Cover image, optional), widget: image, required: false }
+      - { name: body, label: লেখা (Body), widget: markdown }
+
+  - name: pages
+    label: পাতা (Pages)
+    files:
+      - name: about
+        label: পরিচিতি (About page)
+        file: about.md
+        fields:
+          - { name: layout, widget: hidden, default: page }
+          - { name: title, label: শিরোনাম (Title), widget: string }
+          - { name: permalink, widget: hidden, default: /about/ }
+          - { name: body, label: লেখা (Body), widget: markdown }
+
+  - name: data
+    label: সাইটের লেখা (Site text)
+    files:
+      - name: bn
+        label: মেনু ও লেবেল (Menu and labels)
+        file: _data/bn.yml
+        fields:
+          - { name: nav_home, label: "Menu: home", widget: string }
+          - { name: nav_posts, label: "Menu: all posts", widget: string }
+          - { name: nav_tags, label: "Menu: tags", widget: string }
+          - { name: nav_about, label: "Menu: about", widget: string }
+          - { name: read_more, label: "Read more", widget: string }
+          - { name: all_posts, label: "See all posts", widget: string }
+          - { name: latest, label: "Latest posts heading", widget: string }
+          - { name: sample, label: "Sample label", widget: string }
+          - { name: back, label: "Back link", widget: string }
+          - { name: prev, label: "Previous post", widget: string }
+          - { name: next, label: "Next post", widget: string }
+          - { name: not_found, label: "Page not found", widget: string }
+          - { name: go_home, label: "Go home link", widget: string }
+          - { name: posts_count, label: "Posts count suffix", widget: string }
+          - { name: digits, label: "Bengali digits 0–9", widget: list }
+          - { name: months, label: "Month names", widget: list }

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "মাতৃভাষায় লেখার আনন্দ"
+slug: sweetness-of-bangla
 summary: "নিজের ভাষায় লিখলে ভাবনাগুলো যেন সহজেই কাগজে নেমে আসে।"
 date: 2026-12-10 20:00:00 +0530
 sample: true

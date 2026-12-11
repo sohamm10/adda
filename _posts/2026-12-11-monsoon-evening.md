@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "বর্ষার এক সন্ধ্যা"
+slug: monsoon-evening
 summary: "টিনের চালে বৃষ্টির শব্দ, লোডশেডিং আর হারিকেনের আলোয় গল্পের আসর।"
 date: 2026-12-11 19:00:00 +0530
 sample: true
